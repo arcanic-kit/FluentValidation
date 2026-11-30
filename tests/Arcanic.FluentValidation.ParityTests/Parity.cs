@@ -15,6 +15,10 @@ internal static class Parity
         var actual = ours.Errors.Select(f => Describe(f.PropertyName, f.ErrorCode, f.Severity.ToString(), f.ErrorMessage, f.AttemptedValue, f.CustomState)).ToList();
 
         Assert.Equal(expected, actual);
+
+        // The descriptions above compare custom state by its text form, which can hide a difference
+        // (an object without its own ToString describes as its type name), so compare it with Equals too.
+        Assert.Equal(theirs.Errors.Select(f => f.CustomState), ours.Errors.Select(f => f.CustomState));
     }
 
     public static void AssertSameResult(Ours.Results.ValidationResult ours, Theirs.Results.ValidationResult theirs)

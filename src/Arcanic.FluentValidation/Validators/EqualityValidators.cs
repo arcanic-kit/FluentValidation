@@ -9,6 +9,7 @@ namespace Arcanic.FluentValidation.Validators;
 /// <typeparam name="TProperty">The type of the property.</typeparam>
 public abstract class EqualityValidatorBase<T, TProperty> : PropertyValidator<T, TProperty>, IComparisonValidator
 {
+    private readonly TProperty? _valueToCompare;
     private readonly Func<T, TProperty>? _valueToCompareFunc;
     private readonly string? _comparisonMemberDisplayName;
     private readonly IEqualityComparer<TProperty> _comparer;
@@ -20,7 +21,7 @@ public abstract class EqualityValidatorBase<T, TProperty> : PropertyValidator<T,
     /// <param name="comparer">The equality comparer, or <see langword="null"/> for the default comparer.</param>
     protected EqualityValidatorBase(TProperty valueToCompare, IEqualityComparer<TProperty>? comparer)
     {
-        ValueToCompare = valueToCompare;
+        _valueToCompare = valueToCompare;
         _comparer = comparer ?? EqualityComparer<TProperty>.Default;
     }
 
@@ -47,13 +48,8 @@ public abstract class EqualityValidatorBase<T, TProperty> : PropertyValidator<T,
     /// <inheritdoc />
     public MemberInfo? MemberToCompare { get; }
 
-    /// <summary>
-    /// Gets the fixed value the property is compared with, or the default value when it is compared with a computed value.
-    /// </summary>
-    public TProperty? ValueToCompare { get; }
-
     /// <inheritdoc />
-    object? IComparisonValidator.ValueToCompare => _valueToCompareFunc is null ? ValueToCompare : null;
+    public object? ValueToCompare => _valueToCompareFunc is null ? _valueToCompare : null;
 
     /// <summary>
     /// Gets a value indicating whether the property must be equal to the comparison value (<see langword="true"/>) or different from it.
@@ -63,7 +59,7 @@ public abstract class EqualityValidatorBase<T, TProperty> : PropertyValidator<T,
     /// <inheritdoc />
     public sealed override bool IsValid(ValidationContext<T> context, TProperty value)
     {
-        var valueToCompare = _valueToCompareFunc is null ? ValueToCompare : _valueToCompareFunc(context.InstanceToValidate);
+        var valueToCompare = _valueToCompareFunc is null ? _valueToCompare : _valueToCompareFunc(context.InstanceToValidate);
 
         if (_comparer.Equals(value, valueToCompare!) == ExpectEqual)
         {

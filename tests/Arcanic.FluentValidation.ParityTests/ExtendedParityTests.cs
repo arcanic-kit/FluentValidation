@@ -319,13 +319,15 @@ public class DescriptorParityTests
         ours.RuleFor(x => x.NullableAge).GreaterThan(0).LessThan(x => x.MinimumAge).InclusiveBetween(1, 10).ExclusiveBetween(1, 10);
         ours.RuleFor(x => x.Age).GreaterThan(0).InclusiveBetween(1, 10);
         ours.RuleFor(x => x.NullableDiscount).PrecisionScale(4, 2, false);
+        ours.RuleFor(x => x.PasswordConfirmation).Equal(x => x.Password).NotEqual(x => x.FirstName).NotEqual("secret");
 
         var theirs = new Theirs.InlineValidator<Customer>();
         theirs.RuleFor(x => x.NullableAge).GreaterThan(0).LessThan(x => x.MinimumAge).InclusiveBetween(1, 10).ExclusiveBetween(1, 10);
         theirs.RuleFor(x => x.Age).GreaterThan(0).InclusiveBetween(1, 10);
         theirs.RuleFor(x => x.NullableDiscount).PrecisionScale(4, 2, false);
+        theirs.RuleFor(x => x.PasswordConfirmation).Equal(x => x.Password).NotEqual(x => x.FirstName).NotEqual("secret");
 
-        foreach (var member in new[] { "NullableAge", "Age", "NullableDiscount" })
+        foreach (var member in new[] { "NullableAge", "Age", "NullableDiscount", "PasswordConfirmation" })
         {
             var expected = theirs.CreateDescriptor().GetValidatorsForMember(member).Select(v => Describe(
                 v.Validator.Name,

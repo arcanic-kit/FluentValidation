@@ -11,6 +11,7 @@ namespace Arcanic.FluentValidation.Validators;
 public abstract class AbstractComparisonValidator<T, TProperty> : PropertyValidator<T, TProperty>, IComparisonValidator
     where TProperty : IComparable<TProperty>, IComparable
 {
+    private readonly TProperty? _valueToCompare;
     private readonly Func<T, (bool HasValue, TProperty Value)>? _valueToCompareFunc;
     private readonly string? _comparisonMemberDisplayName;
 
@@ -22,7 +23,7 @@ public abstract class AbstractComparisonValidator<T, TProperty> : PropertyValida
     {
         ArgumentNullException.ThrowIfNull(valueToCompare);
 
-        ValueToCompare = valueToCompare;
+        _valueToCompare = valueToCompare;
     }
 
     /// <summary>
@@ -46,13 +47,8 @@ public abstract class AbstractComparisonValidator<T, TProperty> : PropertyValida
     /// <inheritdoc />
     public MemberInfo? MemberToCompare { get; }
 
-    /// <summary>
-    /// Gets the fixed value the property is compared with, or the default value when it is compared with a computed value.
-    /// </summary>
-    public TProperty? ValueToCompare { get; }
-
     /// <inheritdoc />
-    object? IComparisonValidator.ValueToCompare => _valueToCompareFunc is null ? ValueToCompare : null;
+    public object? ValueToCompare => _valueToCompareFunc is null ? _valueToCompare : null;
 
     /// <inheritdoc />
     public sealed override bool IsValid(ValidationContext<T> context, TProperty value)
@@ -63,7 +59,7 @@ public abstract class AbstractComparisonValidator<T, TProperty> : PropertyValida
         }
 
         var (hasValue, valueToCompare) = _valueToCompareFunc is null
-            ? (true, ValueToCompare!)
+            ? (true, _valueToCompare!)
             : _valueToCompareFunc(context.InstanceToValidate);
 
         if (!hasValue || valueToCompare is null || IsValid(value, valueToCompare))

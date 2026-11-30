@@ -1,3 +1,5 @@
+using System.Reflection;
+
 namespace Arcanic.FluentValidation.Validators;
 
 /// <summary>
@@ -123,7 +125,7 @@ public class AsyncCustomValidator<T, TProperty> : AsyncPropertyValidator<T, TPro
 /// </summary>
 /// <typeparam name="T">The type of object being validated.</typeparam>
 /// <typeparam name="TProperty">The value type.</typeparam>
-public class NullableValueValidator<T, TProperty> : IPropertyValidator<T, TProperty?>
+public sealed class NullableValueValidator<T, TProperty> : IPropertyValidator<T, TProperty?>
     where TProperty : struct
 {
     /// <summary>
@@ -157,9 +159,10 @@ public class NullableValueValidator<T, TProperty> : IPropertyValidator<T, TPrope
 /// </summary>
 /// <typeparam name="T">The type of object being validated.</typeparam>
 /// <typeparam name="TProperty">The value type.</typeparam>
-public sealed class NullableComparisonValidator<T, TProperty> : NullableValueValidator<T, TProperty>, IComparisonValidator
+internal sealed class NullableComparisonValidator<T, TProperty> : IPropertyValidator<T, TProperty?>, IComparisonValidator
     where TProperty : struct
 {
+    private readonly NullableValueValidator<T, TProperty> _nullable;
     private readonly IComparisonValidator _comparison;
 
     /// <summary>
@@ -168,20 +171,23 @@ public sealed class NullableComparisonValidator<T, TProperty> : NullableValueVal
     /// <param name="innerValidator">The comparison validator of non-null values.</param>
     /// <exception cref="ArgumentException"><paramref name="innerValidator"/> doesn't implement <see cref="IComparisonValidator"/>.</exception>
     public NullableComparisonValidator(IPropertyValidator<T, TProperty> innerValidator)
-        : base(innerValidator)
     {
+        _nullable = new NullableValueValidator<T, TProperty>(innerValidator);
         _comparison = innerValidator as IComparisonValidator
             ?? throw new ArgumentException($"The validator must implement {nameof(IComparisonValidator)}.", nameof(innerValidator));
     }
 
-    /// <inheritdoc />
+    public string Name => _nullable.Name;
+
     public Comparison Comparison => _comparison.Comparison;
 
-    /// <inheritdoc />
-    public System.Reflection.MemberInfo? MemberToCompare => _comparison.MemberToCompare;
+    public MemberInfo? MemberToCompare => _comparison.MemberToCompare;
 
-    /// <inheritdoc />
     public object? ValueToCompare => _comparison.ValueToCompare;
+
+    public string GetDefaultMessageTemplate(string errorCode) => _nullable.GetDefaultMessageTemplate(errorCode);
+
+    public bool IsValid(ValidationContext<T> context, TProperty? value) => _nullable.IsValid(context, value);
 }
 
 /// <summary>
@@ -189,9 +195,10 @@ public sealed class NullableComparisonValidator<T, TProperty> : NullableValueVal
 /// </summary>
 /// <typeparam name="T">The type of object being validated.</typeparam>
 /// <typeparam name="TProperty">The value type.</typeparam>
-public sealed class NullableRangeValidator<T, TProperty> : NullableValueValidator<T, TProperty>, IBetweenValidator
+internal sealed class NullableRangeValidator<T, TProperty> : IPropertyValidator<T, TProperty?>, IBetweenValidator
     where TProperty : struct
 {
+    private readonly NullableValueValidator<T, TProperty> _nullable;
     private readonly IBetweenValidator _range;
 
     /// <summary>
@@ -200,15 +207,19 @@ public sealed class NullableRangeValidator<T, TProperty> : NullableValueValidato
     /// <param name="innerValidator">The range validator of non-null values.</param>
     /// <exception cref="ArgumentException"><paramref name="innerValidator"/> doesn't implement <see cref="IBetweenValidator"/>.</exception>
     public NullableRangeValidator(IPropertyValidator<T, TProperty> innerValidator)
-        : base(innerValidator)
     {
+        _nullable = new NullableValueValidator<T, TProperty>(innerValidator);
         _range = innerValidator as IBetweenValidator
             ?? throw new ArgumentException($"The validator must implement {nameof(IBetweenValidator)}.", nameof(innerValidator));
     }
 
-    /// <inheritdoc />
+    public string Name => _nullable.Name;
+
     public object? From => _range.From;
 
-    /// <inheritdoc />
     public object? To => _range.To;
+
+    public string GetDefaultMessageTemplate(string errorCode) => _nullable.GetDefaultMessageTemplate(errorCode);
+
+    public bool IsValid(ValidationContext<T> context, TProperty? value) => _nullable.IsValid(context, value);
 }
