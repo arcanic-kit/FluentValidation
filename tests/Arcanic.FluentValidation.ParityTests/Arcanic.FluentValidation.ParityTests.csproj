@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Differential tests: the same validators are written against the original FluentValidation package and against
+       Arcanic.FluentValidation, and their failures must be identical. The original package is a test-only dependency. -->
+
+  <ItemGroup>
+    <PackageReference Include="FluentValidation" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Arcanic.FluentValidation\Arcanic.FluentValidation.csproj" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <!-- BenchmarkDotNet 0.15 does not recognize the .NET 11 runtime yet. -->
+    <TargetFramework>net10.0</TargetFramework>
+    <!-- BenchmarkDotNet requires optimized, non-debuggable builds. -->
+    <Optimize>true</Optimize>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="BenchmarkDotNet" />
+    <PackageReference Include="FluentValidation" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Arcanic.FluentValidation\Arcanic.FluentValidation.csproj" />
+  </ItemGroup>
+
+</Project>

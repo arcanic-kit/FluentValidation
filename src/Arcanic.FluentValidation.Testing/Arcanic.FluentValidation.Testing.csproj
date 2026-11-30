@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <PackageId>Arcanic.FluentValidation.Testing</PackageId>
+    <Description>Test helpers for Arcanic.FluentValidation validators: TestValidate, ShouldHaveValidationErrorFor, ShouldNotHaveAnyValidationErrors and chained assertions on messages, codes and severities. Works with any test framework.</Description>
+    <PackageTags>validation;fluent-validation;testing;unit-testing;dotnet</PackageTags>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Arcanic.FluentValidation\Arcanic.FluentValidation.csproj" />
+  </ItemGroup>
+
+</Project>

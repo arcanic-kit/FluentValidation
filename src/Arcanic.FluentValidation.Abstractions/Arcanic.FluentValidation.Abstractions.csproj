@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <PackageId>Arcanic.FluentValidation.Abstractions</PackageId>
+    <Description>Abstractions for Arcanic.FluentValidation: IValidator, ValidationResult, ValidationFailure and ValidationException. Reference this package from code that consumes validators without defining rules.</Description>
+    <PackageTags>validation;fluent-validation;validator;abstractions;dotnet</PackageTags>
+    <!-- Public types use the same namespaces as the main package (Arcanic.FluentValidation, Arcanic.FluentValidation.Results),
+         so consumers only need the familiar usings, whichever package defines a type. -->
+    <RootNamespace>Arcanic.FluentValidation</RootNamespace>
+  </PropertyGroup>
+
+  <!-- The engine builds results directly on the failure list it fills, without copying it. -->
+  <ItemGroup>
+    <InternalsVisibleTo Include="Arcanic.FluentValidation" />
+  </ItemGroup>
+
+</Project>

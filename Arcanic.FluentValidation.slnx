@@ -1,0 +1,35 @@
+<Solution>
+  <Folder Name="/.github/" />
+  <Folder Name="/.github/workflows/">
+    <File Path=".github/workflows/build-and-test.yml" />
+    <File Path=".github/workflows/README.md" />
+    <File Path=".github/workflows/release.yml" />
+  </Folder>
+  <Folder Name="/.solution-items/">
+    <File Path=".gitignore" />
+    <File Path="CLAUDE.md" />
+    <File Path="Directory.Build.props" />
+    <File Path="Directory.Packages.props" />
+    <File Path="global.json" />
+    <File Path="LICENSE" />
+    <File Path="README.md" />
+  </Folder>
+  <Folder Name="/benchmarks/">
+    <Project Path="benchmarks/Arcanic.FluentValidation.Benchmarks/Arcanic.FluentValidation.Benchmarks.csproj" />
+  </Folder>
+  <Folder Name="/samples/">
+    <Project Path="samples/Arcanic.FluentValidation.Sample/Arcanic.FluentValidation.Sample.csproj" />
+  </Folder>
+  <Folder Name="/src/">
+    <File Path="src/Directory.Build.props" />
+    <Project Path="src/Arcanic.FluentValidation.Abstractions/Arcanic.FluentValidation.Abstractions.csproj" />
+    <Project Path="src/Arcanic.FluentValidation/Arcanic.FluentValidation.csproj" />
+    <Project Path="src/Arcanic.FluentValidation.Testing/Arcanic.FluentValidation.Testing.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <File Path="tests/Directory.Build.props" />
+    <Project Path="tests/Arcanic.FluentValidation.Tests/Arcanic.FluentValidation.Tests.csproj" />
+    <Project Path="tests/Arcanic.FluentValidation.Testing.Tests/Arcanic.FluentValidation.Testing.Tests.csproj" />
+    <Project Path="tests/Arcanic.FluentValidation.ParityTests/Arcanic.FluentValidation.ParityTests.csproj" />
+  </Folder>
+</Solution>

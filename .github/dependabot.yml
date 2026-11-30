@@ -1,0 +1,30 @@
+version: 2
+
+updates:
+  # NuGet packages, versioned centrally in Directory.Packages.props.
+  # Microsoft.Extensions.* is the only library dependency (net10.0); the rest are test, benchmark and sample packages.
+  - package-ecosystem: nuget
+    directory: /
+    target-branch: main
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    groups:
+      test:
+        patterns:
+          - "coverlet.*"
+          - "xunit*"
+      microsoft-extensions:
+        patterns:
+          - "Microsoft.Extensions.*"
+
+  # Action versions used in .github/workflows.
+  - package-ecosystem: github-actions
+    directory: /
+    target-branch: main
+    schedule:
+      interval: weekly
+    groups:
+      actions:
+        patterns:
+          - "*"

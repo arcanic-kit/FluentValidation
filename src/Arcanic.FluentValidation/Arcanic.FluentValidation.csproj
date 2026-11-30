@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <PackageId>Arcanic.FluentValidation</PackageId>
+    <Description>A fluent, strongly-typed validation library for .NET: define rules with AbstractValidator and RuleFor, with built-in validators, conditions, collections, nested validators, rule sets, async rules and dependency injection registration.</Description>
+    <PackageTags>validation;fluent-validation;validator;rules;dependency-injection;dotnet</PackageTags>
+  </PropertyGroup>
+
+  <!-- Only the DI abstractions are needed; the consuming application chooses the container.
+       From .NET 11 they ship in the shared framework, so the package is only referenced for net10.0. -->
+  <ItemGroup Condition="'$(TargetFramework)' == 'net10.0'">
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Arcanic.FluentValidation.Abstractions\Arcanic.FluentValidation.Abstractions.csproj" />
+  </ItemGroup>
+
+  <!-- Engine internals (rules, accessor cache, string helpers) are unit-tested directly. -->
+  <ItemGroup>
+    <InternalsVisibleTo Include="Arcanic.FluentValidation.Tests" />
+  </ItemGroup>
+
+</Project>
