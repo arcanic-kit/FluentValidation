@@ -53,7 +53,7 @@ public abstract class EqualityValidatorBase<T, TProperty> : PropertyValidator<T,
     public TProperty? ValueToCompare { get; }
 
     /// <inheritdoc />
-    object? IComparisonValidator.ValueToCompare => ValueToCompare;
+    object? IComparisonValidator.ValueToCompare => _valueToCompareFunc is null ? ValueToCompare : null;
 
     /// <summary>
     /// Gets a value indicating whether the property must be equal to the comparison value (<see langword="true"/>) or different from it.

@@ -108,7 +108,7 @@ public static partial class DefaultValidatorExtensions
     {
         ArgumentNullException.ThrowIfNull(ruleBuilder);
 
-        return ruleBuilder.SetValidator(new NullableValueValidator<T, TProperty>(new LessThanValidator<T, TProperty>(valueToCompare)));
+        return ruleBuilder.SetValidator(new NullableComparisonValidator<T, TProperty>(new LessThanValidator<T, TProperty>(valueToCompare)));
     }
 
     /// <summary>
@@ -159,7 +159,7 @@ public static partial class DefaultValidatorExtensions
         ArgumentNullException.ThrowIfNull(ruleBuilder);
 
         var comparand = Comparand<T>.From(expression);
-        return ruleBuilder.SetValidator(new NullableValueValidator<T, TProperty>(new LessThanValidator<T, TProperty>(comparand.Func, comparand.Member, comparand.DisplayName)));
+        return ruleBuilder.SetValidator(new NullableComparisonValidator<T, TProperty>(new LessThanValidator<T, TProperty>(comparand.Func, comparand.Member, comparand.DisplayName)));
     }
 
     /// <summary>
@@ -176,7 +176,7 @@ public static partial class DefaultValidatorExtensions
         ArgumentNullException.ThrowIfNull(ruleBuilder);
 
         var comparand = Comparand<T>.FromNullable(expression);
-        return ruleBuilder.SetValidator(new NullableValueValidator<T, TProperty>(new LessThanValidator<T, TProperty>(comparand.Func, comparand.Member, comparand.DisplayName)));
+        return ruleBuilder.SetValidator(new NullableComparisonValidator<T, TProperty>(new LessThanValidator<T, TProperty>(comparand.Func, comparand.Member, comparand.DisplayName)));
     }
 
     /// <summary>
@@ -208,7 +208,7 @@ public static partial class DefaultValidatorExtensions
     {
         ArgumentNullException.ThrowIfNull(ruleBuilder);
 
-        return ruleBuilder.SetValidator(new NullableValueValidator<T, TProperty>(new LessThanOrEqualValidator<T, TProperty>(valueToCompare)));
+        return ruleBuilder.SetValidator(new NullableComparisonValidator<T, TProperty>(new LessThanOrEqualValidator<T, TProperty>(valueToCompare)));
     }
 
     /// <summary>
@@ -259,7 +259,7 @@ public static partial class DefaultValidatorExtensions
         ArgumentNullException.ThrowIfNull(ruleBuilder);
 
         var comparand = Comparand<T>.From(expression);
-        return ruleBuilder.SetValidator(new NullableValueValidator<T, TProperty>(new LessThanOrEqualValidator<T, TProperty>(comparand.Func, comparand.Member, comparand.DisplayName)));
+        return ruleBuilder.SetValidator(new NullableComparisonValidator<T, TProperty>(new LessThanOrEqualValidator<T, TProperty>(comparand.Func, comparand.Member, comparand.DisplayName)));
     }
 
     /// <summary>
@@ -276,7 +276,7 @@ public static partial class DefaultValidatorExtensions
         ArgumentNullException.ThrowIfNull(ruleBuilder);
 
         var comparand = Comparand<T>.FromNullable(expression);
-        return ruleBuilder.SetValidator(new NullableValueValidator<T, TProperty>(new LessThanOrEqualValidator<T, TProperty>(comparand.Func, comparand.Member, comparand.DisplayName)));
+        return ruleBuilder.SetValidator(new NullableComparisonValidator<T, TProperty>(new LessThanOrEqualValidator<T, TProperty>(comparand.Func, comparand.Member, comparand.DisplayName)));
     }
 
     /// <summary>
@@ -308,7 +308,7 @@ public static partial class DefaultValidatorExtensions
     {
         ArgumentNullException.ThrowIfNull(ruleBuilder);
 
-        return ruleBuilder.SetValidator(new NullableValueValidator<T, TProperty>(new GreaterThanValidator<T, TProperty>(valueToCompare)));
+        return ruleBuilder.SetValidator(new NullableComparisonValidator<T, TProperty>(new GreaterThanValidator<T, TProperty>(valueToCompare)));
     }
 
     /// <summary>
@@ -359,7 +359,7 @@ public static partial class DefaultValidatorExtensions
         ArgumentNullException.ThrowIfNull(ruleBuilder);
 
         var comparand = Comparand<T>.From(expression);
-        return ruleBuilder.SetValidator(new NullableValueValidator<T, TProperty>(new GreaterThanValidator<T, TProperty>(comparand.Func, comparand.Member, comparand.DisplayName)));
+        return ruleBuilder.SetValidator(new NullableComparisonValidator<T, TProperty>(new GreaterThanValidator<T, TProperty>(comparand.Func, comparand.Member, comparand.DisplayName)));
     }
 
     /// <summary>
@@ -376,7 +376,7 @@ public static partial class DefaultValidatorExtensions
         ArgumentNullException.ThrowIfNull(ruleBuilder);
 
         var comparand = Comparand<T>.FromNullable(expression);
-        return ruleBuilder.SetValidator(new NullableValueValidator<T, TProperty>(new GreaterThanValidator<T, TProperty>(comparand.Func, comparand.Member, comparand.DisplayName)));
+        return ruleBuilder.SetValidator(new NullableComparisonValidator<T, TProperty>(new GreaterThanValidator<T, TProperty>(comparand.Func, comparand.Member, comparand.DisplayName)));
     }
 
     /// <summary>
@@ -408,7 +408,7 @@ public static partial class DefaultValidatorExtensions
     {
         ArgumentNullException.ThrowIfNull(ruleBuilder);
 
-        return ruleBuilder.SetValidator(new NullableValueValidator<T, TProperty>(new GreaterThanOrEqualValidator<T, TProperty>(valueToCompare)));
+        return ruleBuilder.SetValidator(new NullableComparisonValidator<T, TProperty>(new GreaterThanOrEqualValidator<T, TProperty>(valueToCompare)));
     }
 
     /// <summary>
@@ -459,7 +459,7 @@ public static partial class DefaultValidatorExtensions
         ArgumentNullException.ThrowIfNull(ruleBuilder);
 
         var comparand = Comparand<T>.From(expression);
-        return ruleBuilder.SetValidator(new NullableValueValidator<T, TProperty>(new GreaterThanOrEqualValidator<T, TProperty>(comparand.Func, comparand.Member, comparand.DisplayName)));
+        return ruleBuilder.SetValidator(new NullableComparisonValidator<T, TProperty>(new GreaterThanOrEqualValidator<T, TProperty>(comparand.Func, comparand.Member, comparand.DisplayName)));
     }
 
     /// <summary>
@@ -476,7 +476,7 @@ public static partial class DefaultValidatorExtensions
         ArgumentNullException.ThrowIfNull(ruleBuilder);
 
         var comparand = Comparand<T>.FromNullable(expression);
-        return ruleBuilder.SetValidator(new NullableValueValidator<T, TProperty>(new GreaterThanOrEqualValidator<T, TProperty>(comparand.Func, comparand.Member, comparand.DisplayName)));
+        return ruleBuilder.SetValidator(new NullableComparisonValidator<T, TProperty>(new GreaterThanOrEqualValidator<T, TProperty>(comparand.Func, comparand.Member, comparand.DisplayName)));
     }
 
     /// <summary>
@@ -511,7 +511,7 @@ public static partial class DefaultValidatorExtensions
     {
         ArgumentNullException.ThrowIfNull(ruleBuilder);
 
-        return ruleBuilder.SetValidator(new NullableValueValidator<T, TProperty>(new InclusiveBetweenValidator<T, TProperty>(from, to)));
+        return ruleBuilder.SetValidator(new NullableRangeValidator<T, TProperty>(new InclusiveBetweenValidator<T, TProperty>(from, to)));
     }
 
     /// <summary>
@@ -546,7 +546,7 @@ public static partial class DefaultValidatorExtensions
     {
         ArgumentNullException.ThrowIfNull(ruleBuilder);
 
-        return ruleBuilder.SetValidator(new NullableValueValidator<T, TProperty>(new ExclusiveBetweenValidator<T, TProperty>(from, to)));
+        return ruleBuilder.SetValidator(new NullableRangeValidator<T, TProperty>(new ExclusiveBetweenValidator<T, TProperty>(from, to)));
     }
 
     private static string GetComparisonDisplayName<T>(MemberInfo? member, LambdaExpression expression) =>

@@ -1,3 +1,4 @@
+using System.Globalization;
 using Ours = Arcanic.FluentValidation;
 using Theirs = global::FluentValidation;
 
@@ -10,8 +11,8 @@ internal static class Parity
 {
     public static void AssertSameFailures(Ours.Results.ValidationResult ours, Theirs.Results.ValidationResult theirs)
     {
-        var expected = theirs.Errors.Select(f => Describe(f.PropertyName, f.ErrorCode, f.Severity.ToString(), f.ErrorMessage, f.AttemptedValue)).ToList();
-        var actual = ours.Errors.Select(f => Describe(f.PropertyName, f.ErrorCode, f.Severity.ToString(), f.ErrorMessage, f.AttemptedValue)).ToList();
+        var expected = theirs.Errors.Select(f => Describe(f.PropertyName, f.ErrorCode, f.Severity.ToString(), f.ErrorMessage, f.AttemptedValue, f.CustomState)).ToList();
+        var actual = ours.Errors.Select(f => Describe(f.PropertyName, f.ErrorCode, f.Severity.ToString(), f.ErrorMessage, f.AttemptedValue, f.CustomState)).ToList();
 
         Assert.Equal(expected, actual);
     }
@@ -22,6 +23,23 @@ internal static class Parity
         Assert.Equal(theirs.RuleSetsExecuted, ours.RuleSetsExecuted);
     }
 
-    private static string Describe(string propertyName, string? errorCode, string severity, string message, object? attemptedValue) =>
-        $"{propertyName} | {errorCode} | {severity} | {message} | {attemptedValue}";
+    /// <summary>
+    /// Also compares the placeholder values each failure's message was built with.
+    /// </summary>
+    public static void AssertSamePlaceholders(Ours.Results.ValidationResult ours, Theirs.Results.ValidationResult theirs)
+    {
+        AssertSameFailures(ours, theirs);
+
+        var expected = theirs.Errors.Select(f => DescribePlaceholders(f.FormattedMessagePlaceholderValues)).ToList();
+        var actual = ours.Errors.Select(f => DescribePlaceholders(f.FormattedMessagePlaceholderValues)).ToList();
+
+        Assert.Equal(expected, actual);
+    }
+
+    private static string Describe(string propertyName, string? errorCode, string severity, string message, object? attemptedValue, object? customState) =>
+        $"{propertyName} | {errorCode} | {severity} | {message} | {attemptedValue} | {customState}";
+
+    private static string DescribePlaceholders(IDictionary<string, object?>? values) => values is null
+        ? "(none)"
+        : string.Join(", ", values.OrderBy(pair => pair.Key, StringComparer.Ordinal).Select(pair => $"{pair.Key}={Convert.ToString(pair.Value, CultureInfo.InvariantCulture)}"));
 }

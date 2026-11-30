@@ -251,6 +251,8 @@ Default messages, error codes, severities, property paths and rule behavior are 
 - APIs are annotated for nullable reference types.
 - `DefaultValidatorOptions.Configurable` returns `IValidationRule<T>`, and rule components expose property values as `object?`.
 - `CreateDescriptor()` is on `AbstractValidator<T>`, not on `IValidator`.
+- `ValidationResult.RuleSetsExecuted` is never `null` (it is empty when `PreValidate` stops validation, or for a result you create yourself).
+- Default messages are in English only for now; translations can be added with `LanguageManager.AddTranslation`.
 - `Transform` and `TransformForEach`, removed in FluentValidation 12, are still available.
 
 ## 🧩 Packages

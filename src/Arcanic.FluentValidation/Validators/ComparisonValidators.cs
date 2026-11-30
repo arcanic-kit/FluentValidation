@@ -52,7 +52,7 @@ public abstract class AbstractComparisonValidator<T, TProperty> : PropertyValida
     public TProperty? ValueToCompare { get; }
 
     /// <inheritdoc />
-    object? IComparisonValidator.ValueToCompare => ValueToCompare;
+    object? IComparisonValidator.ValueToCompare => _valueToCompareFunc is null ? ValueToCompare : null;
 
     /// <inheritdoc />
     public sealed override bool IsValid(ValidationContext<T> context, TProperty value)
