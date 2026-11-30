@@ -17,6 +17,12 @@ updates:
       microsoft-extensions:
         patterns:
           - "Microsoft.Extensions.*"
+    ignore:
+      # Each target framework uses the Microsoft.Extensions release line of its own .NET version
+      # (net10.0 -> 10.0.x, net11.0 -> 11.0.x), and Dependabot can't tell those lines apart.
+      # Major versions move only when a target framework is added.
+      - dependency-name: "Microsoft.Extensions.*"
+        update-types: ["version-update:semver-major"]
 
   # Action versions used in .github/workflows.
   - package-ecosystem: github-actions
