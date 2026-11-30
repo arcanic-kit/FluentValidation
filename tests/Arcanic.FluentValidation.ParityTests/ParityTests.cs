@@ -10,7 +10,7 @@ namespace Arcanic.FluentValidation.ParityTests;
 /// </summary>
 public class ParityTests
 {
-    private static IEnumerable<Customer> Samples()
+    internal static IEnumerable<Customer> Samples()
     {
         yield return new Customer();
         yield return new Customer
@@ -61,7 +61,7 @@ public class ParityTests
         };
     }
 
-    private static void AssertParity(
+    internal static void AssertParity(
         Action<Ours.InlineValidator<Customer>> declareOurs,
         Action<Theirs.InlineValidator<Customer>> declareTheirs)
     {
