@@ -233,6 +233,54 @@ public class CollectionTests
         Assert.True(result.IsValid);
     }
 
+    [Theory]
+    [InlineData(null, new string[0])]
+    [InlineData(new[] { "ok", "" }, new[] { "Tags[1]" })]
+    public void RuleForEach_WithNullableCollectionProperty_SkipsNullAndValidatesElements(string[]? tags, string[] expectedPaths)
+    {
+        // Arrange: a nullable collection is selected without '!'.
+        var validator = new InlineValidator<Person>();
+        validator.RuleForEach(x => x.Tags).NotEmpty();
+
+        // Act
+        var result = validator.Validate(new Person { Tags = tags?.ToList() });
+
+        // Assert
+        Assert.Equal(expectedPaths, result.Errors.Select(e => e.PropertyName));
+    }
+
+    [Theory]
+    [InlineData(null, new string[0])]
+    [InlineData(new[] { "ok", "" }, new[] { "Tags[1]" })]
+    public void ForEach_WithNullableCollectionProperty_SkipsNullAndValidatesElements(string[]? tags, string[] expectedPaths)
+    {
+        // Arrange: a nullable collection is selected without '!'.
+        var validator = new InlineValidator<Person>();
+        validator.RuleFor(x => x.Tags).ForEach(tag => tag.NotEmpty());
+
+        // Act
+        var result = validator.Validate(new Person { Tags = tags?.ToList() });
+
+        // Assert
+        Assert.Equal(expectedPaths, result.Errors.Select(e => e.PropertyName));
+    }
+
+    [Theory]
+    [InlineData(null, new string[0])]
+    [InlineData(new[] { "ok", "toolong" }, new[] { "Tags[1]" })]
+    public void TransformForEach_WithNullableCollectionProperty_SkipsNullAndValidatesElements(string[]? tags, string[] expectedPaths)
+    {
+        // Arrange: a nullable collection is selected without '!'.
+        var validator = new InlineValidator<Person>();
+        validator.TransformForEach(x => x.Tags, tag => tag.Length).LessThan(3);
+
+        // Act
+        var result = validator.Validate(new Person { Tags = tags?.ToList() });
+
+        // Assert
+        Assert.Equal(expectedPaths, result.Errors.Select(e => e.PropertyName));
+    }
+
     [Fact]
     public void RuleForEach_WithChildValidator_PrefixesElementPath()
     {

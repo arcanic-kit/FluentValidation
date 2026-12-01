@@ -143,9 +143,9 @@ public abstract class AbstractValidator<T> : IValidator<T>, IEnumerable<IValidat
     /// Declares a rule whose validators check each element of a collection property.
     /// </summary>
     /// <typeparam name="TElement">The type of the elements.</typeparam>
-    /// <param name="expression">Selects the collection.</param>
+    /// <param name="expression">Selects the collection. A <see langword="null"/> collection is skipped.</param>
     /// <returns>A builder to add validators to the rule.</returns>
-    public IRuleBuilderInitialCollection<T, TElement> RuleForEach<TElement>(Expression<Func<T, IEnumerable<TElement>>> expression)
+    public IRuleBuilderInitialCollection<T, TElement> RuleForEach<TElement>(Expression<Func<T, IEnumerable<TElement>?>> expression)
     {
         ArgumentNullException.ThrowIfNull(expression);
 
@@ -195,10 +195,10 @@ public abstract class AbstractValidator<T> : IValidator<T>, IEnumerable<IValidat
     /// </summary>
     /// <typeparam name="TElement">The type of the elements.</typeparam>
     /// <typeparam name="TTransformed">The type of the computed values.</typeparam>
-    /// <param name="expression">Selects the collection.</param>
+    /// <param name="expression">Selects the collection. A <see langword="null"/> collection is skipped.</param>
     /// <param name="to">Computes the value to validate from an element.</param>
     /// <returns>A builder to add validators to the rule.</returns>
-    public IRuleBuilderInitialCollection<T, TTransformed> TransformForEach<TElement, TTransformed>(Expression<Func<T, IEnumerable<TElement>>> expression, Func<TElement, TTransformed> to)
+    public IRuleBuilderInitialCollection<T, TTransformed> TransformForEach<TElement, TTransformed>(Expression<Func<T, IEnumerable<TElement>?>> expression, Func<TElement, TTransformed> to)
     {
         ArgumentNullException.ThrowIfNull(to);
 
@@ -210,10 +210,10 @@ public abstract class AbstractValidator<T> : IValidator<T>, IEnumerable<IValidat
     /// </summary>
     /// <typeparam name="TElement">The type of the elements.</typeparam>
     /// <typeparam name="TTransformed">The type of the computed values.</typeparam>
-    /// <param name="expression">Selects the collection.</param>
+    /// <param name="expression">Selects the collection. A <see langword="null"/> collection is skipped.</param>
     /// <param name="to">Computes the value to validate from the validated object and an element.</param>
     /// <returns>A builder to add validators to the rule.</returns>
-    public IRuleBuilderInitialCollection<T, TTransformed> TransformForEach<TElement, TTransformed>(Expression<Func<T, IEnumerable<TElement>>> expression, Func<T, TElement, TTransformed> to)
+    public IRuleBuilderInitialCollection<T, TTransformed> TransformForEach<TElement, TTransformed>(Expression<Func<T, IEnumerable<TElement>?>> expression, Func<T, TElement, TTransformed> to)
     {
         ArgumentNullException.ThrowIfNull(expression);
         ArgumentNullException.ThrowIfNull(to);

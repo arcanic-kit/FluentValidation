@@ -85,6 +85,30 @@ public class ExtendedParityTests
     }
 
     [Fact]
+    public void ModelLevelRules()
+    {
+        ParityTests.AssertParity(
+            v =>
+            {
+                v.RuleFor(x => x).Must(x => x.Id > 0);
+                v.RuleFor(x => x).Must(x => x.FirstName != null).WithMessage("{PropertyName} needs a first name.");
+                v.RuleFor(x => x).Must(_ => false).WithName("Customer");
+                v.RuleFor(x => x.FirstName + x.Surname).NotEmpty();
+                v.RuleFor(x => x.Address).ChildRules(address => address.RuleFor(x => x).Must(x => x.Line1 != null));
+                v.RuleForEach(x => x.Orders).ChildRules(order => order.RuleFor(x => x).Must(x => x.Amount > 0));
+            },
+            v =>
+            {
+                v.RuleFor(x => x).Must(x => x.Id > 0);
+                v.RuleFor(x => x).Must(x => x.FirstName != null).WithMessage("{PropertyName} needs a first name.");
+                v.RuleFor(x => x).Must(_ => false).WithName("Customer");
+                v.RuleFor(x => x.FirstName + x.Surname).NotEmpty();
+                v.RuleFor(x => x.Address).ChildRules(address => address!.RuleFor(x => x).Must(x => x!.Line1 != null));
+                v.RuleForEach(x => x.Orders).ChildRules(order => order.RuleFor(x => x).Must(x => x.Amount > 0));
+            });
+    }
+
+    [Fact]
     public void ChildValidatorsWithRuleSets()
     {
         var oursAddress = new Ours.InlineValidator<Address>();

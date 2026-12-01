@@ -98,15 +98,15 @@ public static partial class DefaultValidatorExtensions
 
     /// <summary>
     /// Declares validators for each element of a collection property, after validators for the collection itself.
-    /// Failures are reported with the element's index, as in <c>Orders[0]</c>.
+    /// Failures are reported with the element's index, as in <c>Orders[0]</c>. A <see langword="null"/> collection is skipped.
     /// </summary>
     /// <typeparam name="T">The type of object being validated.</typeparam>
     /// <typeparam name="TElement">The type of the elements.</typeparam>
     /// <param name="ruleBuilder">The rule builder of the collection.</param>
     /// <param name="action">Adds validators for the elements.</param>
     /// <returns>A builder to configure the collection rule.</returns>
-    public static IRuleBuilderOptions<T, IEnumerable<TElement>> ForEach<T, TElement>(
-        this IRuleBuilder<T, IEnumerable<TElement>> ruleBuilder,
+    public static IRuleBuilderOptions<T, IEnumerable<TElement>?> ForEach<T, TElement>(
+        this IRuleBuilder<T, IEnumerable<TElement>?> ruleBuilder,
         Action<IRuleBuilderInitialCollection<IEnumerable<TElement>, TElement>> action)
     {
         ArgumentNullException.ThrowIfNull(ruleBuilder);
@@ -124,7 +124,7 @@ public static partial class DefaultValidatorExtensions
 
         action(elementRuleBuilder);
 
-        return ruleBuilder.SetValidator(validator)!;
+        return ruleBuilder.SetValidator(validator);
     }
 
     /// <summary>

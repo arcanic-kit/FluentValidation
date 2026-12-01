@@ -206,6 +206,7 @@ internal abstract class RuleBase<T, TValue> : IValidationRuleInternal<T>
 
     /// <summary>
     /// Gets the name used to build the property path, or throws when neither a property name nor a display name is available.
+    /// Only collection rules need one: a property rule without a name is a model-level rule.
     /// </summary>
     protected string GetPropertyNameOrThrow(ValidationContext<T> context)
     {
