@@ -168,7 +168,7 @@ RuleFor(x => x.Pet).SetInheritanceValidator(v => v
 Include(new PersonNameValidator());                                 // reuse rules of another validator
 ```
 
-On a nullable property (`Address?`), `SetValidator` and `ChildRules` work with the non-nullable type (`IValidator<Address>`), and `null` values are skipped.
+On a nullable property (`Address?`), `SetValidator` and `ChildRules` work with the non-nullable type (`IValidator<Address>`), and `null` values are skipped. `RuleForEach`, `ForEach` and `TransformForEach` take nullable collections (`List<Order>?`) the same way: a `null` collection has no elements to validate.
 
 ## 🔗 Cascade, dependent rules and rule sets
 

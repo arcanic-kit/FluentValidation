@@ -44,6 +44,8 @@ public class Person
 
     public List<string?> Nicknames { get; set; } = [];
 
+    public List<string>? Tags { get; set; }
+
     public Pet? Pet { get; set; }
 }
 

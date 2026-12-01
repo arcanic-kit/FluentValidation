@@ -42,7 +42,7 @@ internal sealed class CollectionPropertyRule<T, TElement> : RuleBase<T, TElement
     /// <summary>
     /// Creates a rule from a collection expression.
     /// </summary>
-    public static CollectionPropertyRule<T, TElement> Create(Expression<Func<T, IEnumerable<TElement>>> expression, Func<CascadeMode> cascadeMode)
+    public static CollectionPropertyRule<T, TElement> Create(Expression<Func<T, IEnumerable<TElement>?>> expression, Func<CascadeMode> cascadeMode)
     {
         var accessor = AccessorCache<T>.GetCachedAccessor(expression, "ForEach");
 

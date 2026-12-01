@@ -34,7 +34,9 @@ internal sealed class PropertyRule<T, TProperty> : RuleBase<T, TProperty>
     /// <inheritdoc />
     public override async ValueTask ValidateAsync(ValidationContext<T> context, bool useAsync, CancellationToken cancellation)
     {
-        var propertyName = GetPropertyNameOrThrow(context);
+        // A rule with no name, such as RuleFor(x => x) or RuleFor(x => x.ToString()), is a model-level rule:
+        // its failures take the path of the validated object itself (empty at the root, the parent's path in a child validator).
+        var propertyName = PropertyName ?? GetDisplayName(context) ?? string.Empty;
         var propertyPath = context.PropertyChain.BuildPropertyPath(propertyName);
 
         if (!context.Selector.CanExecute(this, propertyPath, context))

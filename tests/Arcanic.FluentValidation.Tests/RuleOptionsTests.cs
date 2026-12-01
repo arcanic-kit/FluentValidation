@@ -140,15 +140,62 @@ public class RuleOptionsTests
     }
 
     [Fact]
-    public void RuleFor_WithMethodCallAndNoName_ThrowsWhenValidating()
+    public void RuleFor_WithMethodCallAndNoName_IsModelLevelRule()
     {
         // Arrange
         var validator = new InlineValidator<Person>();
-        validator.RuleFor(x => x.ToString()).NotEmpty();
+        validator.RuleFor(x => x.ToString()).Must(_ => false);
 
-        // Act & Assert
-        var exception = Assert.Throws<InvalidOperationException>(() => validator.Validate(new Person()));
-        Assert.Contains("WithName", exception.Message);
+        // Act
+        var failure = Assert.Single(validator.Validate(new Person()).Errors);
+
+        // Assert
+        Assert.Equal(string.Empty, failure.PropertyName);
+        Assert.Equal("The specified condition was not met for ''.", failure.ErrorMessage);
+    }
+
+    [Fact]
+    public void RuleFor_WholeObject_IsModelLevelRule()
+    {
+        // Arrange
+        var validator = new InlineValidator<Person>();
+        validator.RuleFor(x => x).Must(x => x.Surname is not null || x.Forename is not null).WithMessage("A name is required.");
+
+        // Act
+        var failure = Assert.Single(validator.Validate(new Person()).Errors);
+
+        // Assert
+        Assert.Equal(string.Empty, failure.PropertyName);
+        Assert.Equal("A name is required.", failure.ErrorMessage);
+    }
+
+    [Fact]
+    public void RuleFor_WholeObjectInChildValidator_UsesParentPath()
+    {
+        // Arrange
+        var validator = new InlineValidator<Person>();
+        validator.RuleFor(x => x.Address).ChildRules(address => address.RuleFor(x => x).Must(x => x.Line1 is not null));
+
+        // Act
+        var failure = Assert.Single(validator.Validate(new Person { Address = new Address() }).Errors);
+
+        // Assert
+        Assert.Equal("Address", failure.PropertyName);
+    }
+
+    [Fact]
+    public void RuleFor_WholeObjectWithName_UsesName()
+    {
+        // Arrange
+        var validator = new InlineValidator<Person>();
+        validator.RuleFor(x => x).Must(_ => false).WithName("Person");
+
+        // Act
+        var failure = Assert.Single(validator.Validate(new Person()).Errors);
+
+        // Assert
+        Assert.Equal("Person", failure.PropertyName);
+        Assert.Equal("The specified condition was not met for 'Person'.", failure.ErrorMessage);
     }
 
     [Fact]
